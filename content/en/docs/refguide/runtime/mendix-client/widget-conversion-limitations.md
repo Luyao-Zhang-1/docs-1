@@ -2,7 +2,7 @@
 title: "Widget Conversion Limitations"
 url: /refguide/mendix-client/widget-conversion-limitations/
 description: "Describes the limitations of the automatic widget conversions."
-weight: 20
+weight: 30
 ---
 
 ## Introduction
@@ -15,24 +15,32 @@ The following sections list the unsupported widget configuration options.
 
 ### Static and Dynamic Image
 
+{{< expandable-table >}}
+
 | Unsupported in Image |
 |----------------------|
 | Height in Percentage |
 
+{{< /expandable-table >}}
+
 ### Reference Selectors
+
+{{< expandable-table >}}
 
 | Unsupported in Combo Box           |
 |------------------------------------|
 | Go to Page                         |
 | Screen Reader Caption              |
-| 'Text' Read-only Style             |
-| 'Text' Read-only Style (inherited) |
 | 'Required' Validation              |
 | 'Custom' Validation                |
 | Decimal Precision Formatting       |
 | Group Digits Formatting            |
 
+{{< /expandable-table >}}
+
 ### Reference Set Selector
+
+{{< expandable-table >}}
 
 | Unsupported in Combo Box     |
 |------------------------------|
@@ -40,22 +48,28 @@ The following sections list the unsupported widget configuration options.
 | Decimal Precision Formatting |
 | Group Digits Formatting      |
 
+{{< /expandable-table >}}
+
 {{% alert color="warning" %}}
 Because the reference set selector widget is technically a grid, while combo box is a drop-down, only the applicable configuration options will be transferred to the resulting combo box during conversion.
 {{% /alert %}}
 
 ### Input Reference Set Selector
 
+{{< expandable-table >}}
+
 | Unsupported in Combo Box           |
 |------------------------------------|
 | Screen Reader Caption              |
-| 'Text' Read-only Style             |
-| 'Text' Read-only Style (inherited) |
 | Constrained By                     |
 | Decimal Precision Formatting       |
 | Group Digits Formatting            |
 
+{{< /expandable-table >}}
+
 ### Data Grid
+
+{{< expandable-table >}}
 
 | Unsupported in Data Grid 2              |
 |-----------------------------------------|
@@ -80,3 +94,5 @@ Because the reference set selector widget is technically a grid, while combo box
 | Select All Button                       |
 | Export to CSV Button                    |
 | Inline Editing                          |
+
+{{< /expandable-table >}}

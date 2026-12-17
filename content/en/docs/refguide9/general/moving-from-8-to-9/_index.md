@@ -20,12 +20,12 @@ Make sure that you have either committed your latest changes to Team Server, or 
 ### Upgrading to the Latest Release of Version 8
 
 {{% alert color="warning" %}}
-It is technically required for you to upgrade your app to Mendix 8.12 first to be able to update it to Mendix 9. However, Mendix recommends updating to the latest version of Mendix 8: [8.18](/releasenotes/studio-pro/8.18/).
+It is technically required for you to upgrade your app to Mendix 8.12 first to be able to update it to Mendix 9. However, Mendix recommends updating to the latest version of Mendix 8: 8.18.
 {{% /alert %}}
 
 To upgrade to Mendix 8.18, follow these steps:
 
-1. Download the latest patch release of Studio Pro [8.18](/releasenotes/studio-pro/8.18/).
+1. Download the latest patch release of Studio Pro 8.18.
 1. Open your app in Studio Pro 8.18.
 1. Allow it to upgrade the app, if necessary.
 
@@ -77,7 +77,7 @@ Congratulations! Your app has been successfully upgraded to Mendix 9 and you can
 
 ## Mendix Runtime API Changes
 
-Most of the Java API calls that were deprecated in Mendix 8 have been removed. If you were still using such methods in your Java actions, you must replace or delete them. To check which calls were depreciated, click the **Mendix 8 Runtime API** link in our [Mendix Runtime API](/apidocs-mxsdk/apidocs/runtime-api/).
+Most of the Java API calls that were deprecated in Mendix 8 have been removed. If you were still using such methods in your Java actions, you must replace or delete them. To check which calls were depreciated, click the **Mendix 8 Runtime API** link in our [Mendix Runtime API](/apidocs-mxsdk/apidocs/runtime-api-9/).
 
 Additionally, refer to the Mendix Studio Pro 9.02 Release notes for more Mendix Runtime API change details.
 

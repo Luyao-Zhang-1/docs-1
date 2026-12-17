@@ -25,7 +25,7 @@ Published REST services can be secured with basic authentication, active session
 
 If you do not want basic authentication, there are three options:
 
-* You can use [no authentication](/refguide/published-rest-service/#authentication) for specific published REST services.
+* You can use no authentication for specific published REST services.
 * When you [allow anonymous users](/refguide/app-security/#anonymous-users) to your app, published REST services become available without authentication. This only applies if the anonymous user has been selected for the allowed roles for the published service, and **Username and password** has been selected as the authentication method.
 * You can implement [custom authentication using a microflow](/refguide/published-rest-service/#authentication-microflow).
 
@@ -33,17 +33,13 @@ If you do not want basic authentication, there are three options:
 Web service users cannot access REST services.
 {{% /alert %}}
 
-For more details, see [Published REST Routing](/refguide/published-rest-routing/) and the [Requires Authentication](/refguide/published-rest-service/#authentication) section in *Published REST Service*.
+For more details, see [Published REST Routing](/refguide/published-rest-routing/).
 
 ## Documentation {#interactive-documentation}
 
 Every [published REST service](/refguide/published-rest-service/) is automatically documented. This documentation is available in the app under `http://yourapp.com/rest-doc/`. Each service has an interactive documentation page using [Swagger UI](https://swagger.io/swagger-ui/). You can interact with the service to see how it behaves.
 
 The documentation of the services is available in the [OpenAPI 3.0](/refguide/open-api/) and [OpenAPI 2.0](/refguide/open-api-2/) formats, which is readable by many systems and tools. It contains [JSON Schemas](/refguide/published-rest-service-json-schema/) for the messages definitions.
-
-{{% alert color="info" %}}
-Exporting OpenAPI documentation in version 3.0 of the specification was introduced in Studio Pro [10.1.0](/releasenotes/studio-pro/10.1/).
-{{% /alert %}}
 
 ## Logging
 

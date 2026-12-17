@@ -11,7 +11,7 @@ description_list: true
 
 The Mendix Runtime is an interpreter which runs a [Mendix model](/apidocs-mxsdk/mxsdk/mendix-metamodel/) and serves pages to the user.
 
-Each [patch version](/releasenotes/studio-pro/lts-mts/) of Mendix comes with its own version of the Mendix Runtime which implements the features which are available in that version of Mendix. For example, runtimes for Mendix 8.4.1 and 8.4.2 are different and can only run Mendix apps built for that version.
+Each [patch version](/releasenotes/studio-pro/lts-mts/) of Mendix comes with its own version of the Mendix Runtime which implements the features which are available in that version of Mendix. For example, runtimes for Mendix 9.19.0 and 9.19.1 are different and can only run Mendix apps built for that version.
 
 ## Runtime Overview
 
@@ -83,7 +83,7 @@ You need a license to run an application in production mode. Without a license, 
 
 ## APIs
 
-You can extend the functionality of the Runtime Server by writing Java actions. For more information, see the [Mendix Runtime API](/apidocs-mxsdk/apidocs/runtime-api/).
+You can extend the functionality of the Runtime Server by writing Java actions. For more information, see the [Mendix Runtime API](/apidocs-mxsdk/apidocs/runtime-api-9/).
 
 {{% alert color="info" %}}
 If the app contains published services, links to available API documentation such as [OpenAPI documentation](/refguide9/open-api/) for [published REST services](/refguide9/published-rest-services/), links to [published OData services](/refguide9/published-odata-services/), and WSDLs for [published web services](/refguide9/published-web-services/), are available on the URL path `/api-doc` (for example: `https://myapp.mendixcloud.com/api-doc/`).

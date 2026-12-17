@@ -17,29 +17,37 @@ The properties or features of an entity are described using [attributes](/refgui
 
 For example, you have a collection of CDs like the one in the table below:
 
+{{< expandable-table >}}
+
 | Title | Artist |
 | --- | --- |
 | How to Dismantle an Atomic Bomb | U2 |
 | Exodus | Bob Marley and The Wailers |
 
+{{< /expandable-table >}}
+
 The rows in the table are CDs. The type of the two rows is *CD* and this is the entity name. A specific CD like *How to Dismantle an Atomic Bomb* from the band *U2* is called an object of the entity *CD*. Characteristics like the title and artist are called attributes.
 
 ## Types of Entities {#entity-types}
 
-The entity type defines how the data is handled and there are three types:
+The entity type defines how the data is handled and there are four types:
 
-* Persistable entity
+1. Persistable entity
     * When an entity is declared persistable, a database table is created for the entity. These type of entities are colored *blue* in the domain model.
-* Non-persistable entity
+2. Non-persistable entity
     * Non-persistable entities are stored in the runtime memory and never get committed to the database. These type of entities are colored *orange* in the domain model.
-* External entity
+3. External entity
     * External entities represent the link to datasets that are made available through shared data sources registered in Mendix Catalog. These type of entities are colored *purple* in the domain model. 
+4. View entity 
+    * View entities represent the result sets of stored OQL queries on one or more entities, similar to database views, and are read-only. These entities are colored *green* in the domain model.
 
-{{< figure src="/attachments/refguide/modeling/domain-model/entities/type-of-entities.jpg" class="no-border" >}}
+{{< figure src="/attachments/refguide/modeling/domain-model/entities/type-of-entities.png" width=="300" >}}
 
-The structure of Persistable and Non-persistable entities are defined within your app. This page describes how to add and update Persistable and Non-persistable entities. For more information on persistable entities, see [Persistability](/refguide/persistability/).
+The structure of persistable, non-persistable, and view entities are defined within your app. This page describes how to add and update persistable and non-persistable entities. For more information on persistable entities, see [Persistability](/refguide/persistability/). 
 
-The structure of an External entity is defined in the source system where the underlying data (objects) is stored. For more information on external entities and how to add them to your app, see [External Entities](/refguide/external-entities/).
+The structure of an external entity is defined in the source system where the underlying data (objects) is stored. For more information on external entities and how to add them to your app, see [External Entities](/refguide/external-entities/).
+
+View entities are defined by their underlying OQL queries, which run on one or more persistable entities or other view entities. For more information, see [View Entities](/refguide/view-entities/).
 
 ## Properties {#properties}
 
@@ -70,10 +78,14 @@ The name has to be unique only within the domain model of a module. You can have
 
 **Export level** allows you to define access level to this document on the consumer (customer) side when developing an add-on module or a solution.
 
+{{< expandable-table >}}
+
 | Value              | Description                                                  |
 | ------------------ | ------------------------------------------------------------ |
 | Hidden *(default)* | The document/element content is hidden from a consumer.      |
 | Usable             | Consumers can see the entity in the domain model and use it in their app. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 **Export level** is only available for add-on and solution modules. For more information on types of modules, see the [Module Types](/refguide/modules/#module-types) section in *Modules*. 
@@ -111,10 +123,14 @@ Define whether instances of this entity can be stored in the database. For more 
 
 This property defines whether the entity contains the system attribute 'createdDate'. This is an attribute of type **Date and time** that stores the date and time when the object was created. The value of this attribute is automatically set by the server upon creating an object.
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | True | Entity contains the system attribute 'createdDate'. |
 | False *(default)* | Entity does not contain the system attribute 'createdDate'. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Data grids do not directly display this date.
@@ -122,33 +138,37 @@ Data grids do not directly display this date.
 
 #### Store 'changedDate'
 
-This property defines whether the entity contains the system attribute 'changedDate'. This is an attribute of type **Date and time** that stores the most recent date and time when the object was changed.
+This property defines whether the entity contains the system attribute 'changedDate'. This is an attribute of type **Date and time** that stores the date and time when the changed object was committed.
+
+{{< expandable-table >}}
 
 | Option | Description |
 | --- | --- |
 | True | Entity contains the system attribute 'changedDate'. |
 | False *(default)* | Entity does not contain the system attribute 'changedDate'. |
 
+{{< /expandable-table >}}
+
 {{% alert color="info" %}}
 Data grids do not directly display this date.
 {{% /alert %}}
 
 {{% alert color="info" %}}
-The 'changedDate' property is updated when a value is set. Setting an attribute to the value it already has and committing the entity updates the 'changedDate' without changing the attribute value.
-{{% /alert %}}
-
-{{% alert color="warning" %}}
-The `changedDate` value is not updated if you update the entity directly in Java using calls which resolve to use the [`com.mendix.systemwideinterfaces.core.IMendixObject.setValue​(IContext context, java.lang.String memberName, java.lang.Object value)`](https://apidocs.rnd.mendix.com/10/runtime/com/mendix/systemwideinterfaces/core/IMendixObject.html#setValue(com.mendix.systemwideinterfaces.core.IContext,java.lang.String,java.lang.Object)) method (for example, `Entity.setValue(IContext, String)`). If you need `changedDate` to be updated when using Java, use the [`com.mendix.core.Core.change​(IContext context, IMendixObject object, java.util.Map<java.lang.String,​java.lang.String> changes)`](https://apidocs.rnd.mendix.com/10/runtime/com/mendix/core/Core.html#change(com.mendix.systemwideinterfaces.core.IContext,com.mendix.systemwideinterfaces.core.IMendixObject,java.util.Map)) method.
+The 'changedDate' attribute is updated when the changed object is committed.
 {{% /alert %}}
 
 #### Store 'owner' {#store-owner}
 
 This property defines whether the entity has the system association 'owner'. This is an association to the system entity 'User' that (initially) stores a reference to the user that created the object. This association is automatically set by the server upon creating an object.
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | True | Entity has the system association 'owner'. |
 | False  *(default)* | Entity does not have the system association 'owner'. |
+
+{{< /expandable-table >}}
 
 {{% alert color="info" %}}
 Data grids do not directly display the associated System.User entity or its specializations.
@@ -158,13 +178,21 @@ Data grids do not directly display the associated System.User entity or its spec
 
 This property defines whether the entity has the system association 'changedBy'. This is an association to the system entity 'User' that stores a reference to the user that most recently changed the object.
 
+{{< expandable-table >}}
+
 | Option | Description |
 | --- | --- |
 | True | Entity has the system association 'changedBy'. |
 | False *(default)*  | Entity does not have the system association 'changedBy'. |
 
+{{< /expandable-table >}}
+
 {{% alert color="info" %}}
 Data grids do not directly display the associated System.User entity or its specializations.
+{{% /alert %}}
+
+{{% alert color="info" %}}
+The 'changedBy' property is updated when a changed object is committed.
 {{% /alert %}}
 
 ### Access Rules Section {#access-rules}

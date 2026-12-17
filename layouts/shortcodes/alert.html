@@ -3,10 +3,10 @@
 
 <!-- Colors from PDS; keep synced with _variables_project.scss -->
 {{ $colorDictionary := dict
-  "info" "#146FF4"
-  "warning" "#C97800"
-  "success" "#0D990D"
-  "danger" "#F25C5C"
+  "info" "#206ed9"
+  "warning" "#c75300"
+  "success" "#1c703f"
+  "danger" "#d72339"
 }}
 
 <!--Custom design to align with alert guidance on PDS (https://designsystem.mendix.com)-->
@@ -49,13 +49,3 @@
       </div>
   </div>
 </div>
-
-<script> // Script for .alert.has-line-breaks styling in _styles_project.scss
-$(document).ready(() => {
-  $('.alert-text').each((index, element) => { // Iterate over each element with class 'alert-text'
-      if ($(element).find('p, ul, ol').length) { // Check for <p>, <ul>, or <ol> elements in the current 'alert-text' element
-          $(element).closest('.alert').addClass('has-line-breaks'); // Add class 'has-line-breaks' to the closest 'alert' ancestor element
-      }
-  });
-});
-</script>

@@ -60,9 +60,29 @@ If the selected object has local changes, the following steps are performed:
 1. The server database is updated with the changes from local database.
 2. The local database is updated from the server database. This is useful in case the selected object has calculated attributes or has been modified in a before/after event handler microflow.
 
-If the selected object originated from the server (not created on the device), and no longer exists on the server (or is inaccessible due to the access rules), the local changes are not applied and the object is removed from the local database. In this case the value of the variable in the nanoflow for that object becomes `empty`. The server stores the discarded changes in the `System.SynchronizationFailure` entity to prevent data loss.
+If the selected object originated from the server (not created on the device), and no longer exists on the server (or is inaccessible due to the access rules), the local changes are not applied and the object is removed from the local database. In this case the value of the variable in the nanoflow for that object becomes `empty`. The server stores the discarded changes in the `System.SynchronizationError` entity to prevent data loss.
 
 If the set of objects selected for synchronization contains objects without local changes, synchronization updates the local copy from the server database. If there is an object that has been deleted from the server or is no longer accessible due to access rules, that object will be removed from the local database too.
+
+### Background Synchronization {#background-sync}
+
+In Mendix version 11.15.0 and above, synchronization actions can run in the background, allowing users to continue working without waiting for synchronization to complete. Previously, this required additional steps to avoid blocking the nanoflow. Now, the Synchronize activity runs without blocking by default—no extra configuration is needed.
+
+{{% alert color="warning" %}}
+Background synchronization is only supported for **Synchronize Unsynchronized objects** and **Synchronize Selected object(s)**. Do not use background synchronization with **Synchronize All objects**. [All objects](#all-objects) synchronization rewrites the entire local database, and any changes made to offline data between the start and completion of the sync will be lost.
+{{% /alert %}}
+
+#### Behavior during Background Synchronization
+
+* Concurrent synchronizations are not supported.
+* Reading offline objects or files while a synchronization is running is safe.
+* Creating, updating, or writing offline objects and files is safe during background synchronization but may temporarily fail if the operation conflicts with an in-progress synchronization. Use error handling in your nanoflow to handle these cases.
+
+#### Background Synchronization Before Mendix Version 11.15.0
+
+In versions of Mendix before 11.15.0, avoid running synchronization processes in the background. For example, do not schedule periodic refreshes at fixed intervals. This approach can reduce application performance and result in unclear or misleading error messages for users.
+
+Instead, you can trigger synchronization explicitly when data updates are required. Ensure that users are informed of the synchronization status by displaying progress indicators or relevant feedback during the process.
 
 ## Properties
 
@@ -82,6 +102,8 @@ The **Action** section of the properties pane shows the action associated with t
 {{% snippet file="/static/_includes/refguide/microflow-common-section-link.md" %}}
 
 ## Limitations {#limitations}
+
+### Parallel Synchronization
 
 Running multiple synchronization processes at the same time is not supported, regardless of the synchronization mode.
 

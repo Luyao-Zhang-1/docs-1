@@ -30,10 +30,10 @@ Next, select the Mendix version you want to build your Make It Native App for:
 git checkout <BRANCH_NAME>>
 ```
 
-For example, if you want to build Make It Native for Mendix 10.0.0, do the following:
+For example, if you want to build Make It Native for Mendix 11.0.0, do the following:
 
 ```bash
-git checkout mx/10.0
+git checkout mx/11.0
 ```
 
 You can find a complete list of supported Mendix versions and their branch names in the [GitHub Repository](https://github.com/mendix/make-it-native/branches/active).
@@ -334,7 +334,7 @@ The file `sample_apps.json` file describes each sample app and contains informat
 to update the Android developer app bundle and assets:
 
 1. Unzip `sampleapps.zip`.
-1. Find the folder for the sample app you want to update — reference `sample_apps.json`.
+1. Find the folder for the sample app you want to update—reference `sample_apps.json`.
 1. `cd` to this folder.
 1. In (A), replace `index.android.bundle` with the file located in [Android Bundle](#android-bundle).
 1. In (A), delete all other folders (and any files) and replace with contents located in [Android Assets](#android-assets).
@@ -350,7 +350,7 @@ In `ios > DeveloperApp > SampleApps > Bundles` there are folders that represent 
 
 The folder name can be arbitrary. The `config.json` file describes each sample app, and each object's `id` property matches the folder name and provides details about the sample app. Follow the steps below to update the iOS developer app bundle and assets:
 
-1. Find the folder for the sample app you want to update — reference `config.json`.
+1. Find the folder for the sample app you want to update—reference `config.json`.
 1. `cd` to this folder
 1. Replace the `index.bundle` file with the updated one from [iOS Bundle](#ios-bundle). Note: make sure to rename the filename to *index.bundle*, as it is usually **index.ios.bundle**.
 1. Clean the contents of the `assets` folder.
@@ -367,14 +367,14 @@ If using Native Builder UI (which also creates native apps to use for testing), 
 1. In Studio Pro, click **App** > **Build Native Mobile App**.
 1. Click **Configure app for local building**.
 1. (Build type) Select a disk location for the native app source code.
-1. (Build type) Disable GitHub and App Center cloud services.
+1. (Build type) Disable GitHub.
 1. (Splash screens / App icon / Custom fonts) Use the default splash screen and app icons and no custom fonts (because we need the JavaScript bundle and project assets, this step isn't important but required).
 1. (App details) Select **Portrait** and **Landscape** for app's **orientation selection**.
 1. (App details) Select **Phones** and **Tablets** for app's **Device targets selection**.
 1. (App capabilities) Disable all capabilities.
 1. (App capabilities) If your project contains a widget or action that requires a Google API key, add it.
 1. (Configure app locally) Enter in a version number.
-1. (Configure app locally) Enter in a runtime URL — if you want to test the native app, enter an appropriate runtime URL.
+1. (Configure app locally) Enter in a runtime URL—if you want to test the native app, enter an appropriate runtime URL.
 1. Click **Configure locally**.
 
 The native app's source code will be in the disk location selected in step 3. In your Mendix Project directory, in

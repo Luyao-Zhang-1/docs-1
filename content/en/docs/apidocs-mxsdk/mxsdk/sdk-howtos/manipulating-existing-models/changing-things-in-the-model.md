@@ -97,6 +97,8 @@ All the parts of a *deleted* element are also *deleted* and cannot be accessed. 
 
 ### Overview of Allowed State Changes
 
+{{< expandable-table >}}
+
 | Starting State | To *new*    | To *attached* | To *detached* | To *deleted* |
 | -------------- | ----------- | ------------- | ------------- | ------------ |
 | *new*          | -           | Allowed       | Not allowed   | Allowed      |
@@ -104,6 +106,8 @@ All the parts of a *deleted* element are also *deleted* and cannot be accessed. 
 | *detached*     | Not allowed | Allowed       | -             | Not allowed  |
 | *deleted*      | Not allowed | Not allowed   | Not allowed   | -            |
 
+{{< /expandable-table >}}
+
 ## Next Step
 
-Continue with [How to Close the Server Connection](/apidocs-mxsdk/mxsdk/closing-the-server-connection/).
+Continue with [How to Find Things in the Model](/apidocs-mxsdk/mxsdk/finding-things-in-the-model/).

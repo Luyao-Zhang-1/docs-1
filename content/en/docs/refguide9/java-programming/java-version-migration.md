@@ -21,17 +21,25 @@ The following changes in behavior have been noticed when migrating from Java ver
 
 #### Dutch, Belgium (nl_BE)
 
+{{< expandable-table >}}
+
 | Microflow expression                            | Output under Java 11 | Output under Java 17 |
 | ----------------------------------------------- | -------------------- | -------------------- |
 | `formatDate(dateTime(2006, 5, 4))`              | 4/05/06              | 4/05/2006            |
 | `formatDateTime(dateTime(2006, 5, 4, 3, 2, 1))` | 4/05/06 03:02        | 4/05/2006 03:02      |
 
+{{< /expandable-table >}}
+
 #### Dutch, Netherlands (nl_NL)
+
+{{< expandable-table >}}
 
 | Microflow expression                            | Output under Java 11 | Output under Java 17 |
 | ----------------------------------------------- | -------------------- | -------------------- |
 | `formatDate(dateTime(2006, 5, 4))`              | 04-05-06             | 04-05-2006           |
 | `formatDateTime(dateTime(2006, 5, 4, 3, 2, 1))` | 04-05-06 03:02       | 04-05-2006 03:02     |
+
+{{< /expandable-table >}}
 
 ## From Java 11 or 17 to 21
 
@@ -41,4 +49,6 @@ The following changes in behavior have been noticed when migrating from Java ver
 
 [Locale data updates in Java version 20](https://www.oracle.com/java/technologies/javase/20-relnote-issues.html#JDK-8284840) mean that [date formatting microflow expressions](/refguide9/parse-and-format-date-function-calls/#format-datetime-utc) return a different result when the format string contains AM or PM.
 
-In Java versions below 20, a space would be included before the AM/PM, but now it will be a Unicode non-breaking space (NBSP or NNBSP, \u202f). In a microflow expression, this non-breaking space can be included in a string using `urlDecode('%E2%80%AF')`—for example `'8:24' + urlDecode('%E2%80%AF') + 'AM'`.
+In Java versions below 20, a regular space is included before the AM/PM, but starting from version 20, it is replaced by a Unicode non-breaking space (NBSP or NNBSP, \u202f). In a microflow expression, this non-breaking space can be included in a string using `urlDecode('%E2%80%AF')`—for example `'8:24' + urlDecode('%E2%80%AF') + 'AM'`.
+
+In Java versions below 21, a period is included at the end of an abbreviated month name (`MMM`) for the Dutch locale. Starting from version 21, this period is no longer present.

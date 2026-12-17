@@ -19,7 +19,7 @@ Attributes properties for associated external entities are defined in the origin
 
 An example of the association properties is represented in the image below:
 
-{{< figure src="/attachments/refguide/modeling/domain-model/associations/association-properties/association-properties.png" alt="Association Properties" class="no-border" >}}
+{{< figure src="/attachments/refguide/modeling/domain-model/associations/association-properties/association-properties.png" alt="Association Properties" >}}
 
 Associations have the following properties:
 
@@ -28,6 +28,7 @@ Associations have the following properties:
 * [Multiplicity](#multiplicity)
 * [Navigability](#navigability)
 * [On Delete Behavior](#delete-behavior)
+* [Association storage](#storage)
 
 ### Name {#name}
 
@@ -43,10 +44,14 @@ This property is only available for add-on and solution modules. For more inform
 
 **Export level** allows you to define access level to this document on the consumer (customer) side when developing an add-on module or a solution. 
 
+{{< expandable-table >}}
+
 | Value              | Description                                                  |
 | ------------------ | ------------------------------------------------------------ |
 | Hidden *(default)* | The document/element content is hidden from a consumer.      |
 | Usable             | Consumers can see the association in the domain model and use it in their app. |
+
+{{< /expandable-table >}}
 
 ### Documentation {#documentation}
 
@@ -56,20 +61,28 @@ You can write notes and documentation in the **Documentation** property.
 
 Multiplicity can be of the following types:
 
+{{< expandable-table >}}
+
 | Multiplicity | Meaning | Equivalent of |
 | --- | --- | --- |
 | One-to-one | One X object is associated with one Y object | An association of type **Reference** with owner set to **Both** |
 | One-to-many *(default)*| One X object is associated with multiple Y object | An association of type **Reference** with owner set to **Default** |
 | Many-to-many | Multiple X objects are associated with multiple Y objects |  An association of type **Reference set** – in this case ownership is set by the **Navigability** property |
 
+{{< /expandable-table >}}
+
 For more information about association types, see the [Type](/refguide/association-member-properties/#type) section in *Association Tab Properties*, and for information on ownership, see the [Owner](/refguide/association-member-properties/#owner) section in *Association Tab Properties*.
 
 ### Navigability {#navigability}
+
+{{< expandable-table >}}
 
 | Navigability | Meaning | Equivalent of |
 | --- | --- | --- |
 | X objects refer to Y objects *(default)* | The owner of the association is X | An association of type **Reference set** with owner set to **Default** |
 | X and Y objects refer to each other | Both entities are owners | An association of type **Reference set** with owner set to **Both** |
+
+{{< /expandable-table >}}
 
 This corresponds to the **Owner** property for **Reference sets**. See the [Owner](/refguide/association-member-properties/#owner) section of *Association Tab Properties* for a more detailed discussion of the impact of changing navigability.
 
@@ -81,7 +94,7 @@ One-way navigable associations are associations that allow navigation to associa
 
 You can retrieve data from all other domain model associations in both directions.
 
-One-way navigable associations are represented by a dashed arrow in Domain model editor. An icon shows the direction of its navigability.
+One-way navigable associations are represented by an icon next to the association name showing the direction of its navigability. In Mendix versions below 11.6.0, they are also shown with a dashed arrow.
 
 ### On Delete Behavior {#delete-behavior}
 
@@ -103,7 +116,7 @@ When an object is deleted, the associated object (or objects) are also deleted.
 
 This delete behavior is used, for example, if you want to delete any associated **Profile** when a **Customer** is deleted:
 
-{{< figure src="/attachments/refguide/modeling/domain-model/associations/association-properties/association-delete-both.png" class="no-border" >}}
+{{< figure src="/attachments/refguide/modeling/domain-model/associations/association-properties/association-delete-both.png" >}}
 
 {{% alert color="info" %}}
 This option is not available for associations that involve an external entity.
@@ -115,11 +128,24 @@ An object can only be deleted if it is not associated with any other object (or 
 
 This delete behavior is used, for example, if you want to be able to delete a **Customer** only if it is not associated with any **Order**. In this case you will be asked to enter an **Error message if 'Customer' object cannot be deleted** to inform the end user that this customer cannot be deleted and perhaps suggest a next course of action:
 
-{{< figure src="/attachments/refguide/modeling/domain-model/associations/association-properties/association-prevent-delete.png" class="no-border" >}}
+{{< figure src="/attachments/refguide/modeling/domain-model/associations/association-properties/association-prevent-delete.png" >}}
 
 {{% alert color="info" %}}
 This option is not available for an external entity that is the [child](/refguide/association-member-properties/#parent-child) of an association to a local entity.
 {{% /alert %}}
+
+### Association Storage{#storage}
+
+You can choose to store associations directly in the owning entity, thus removing the need for an extra association table. For more information, see [Association Storage Options](/refguide/association-storage/).
+
+{{< expandable-table >}}
+
+| Association storage | Description | Notes |
+| --- | --- | --- |
+| Direct associations | The associations to other entities are stored as columns in the table of the owner entity | Not available for many-to-many associations |
+| Association tables | Associations are stored in separate association tables | *Default* |
+
+{{< /expandable-table >}}
 
 ## Read More
 

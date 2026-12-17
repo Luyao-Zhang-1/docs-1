@@ -22,6 +22,8 @@ This how-to provides guidance on using the Platform SDK to do the following:
 The entry point for the Mendix Platform SDK is `MendixPlatformClient`. In most cases, you will need to instantiate a new object from this class:
 
 ```ts
+import { MendixPlatformClient } from "mendixplatformsdk";
+
 const client = new MendixPlatformClient();
 ```
 
@@ -31,9 +33,13 @@ The platform client allows you to create a new Mendix app by simply passing the 
 
 ```ts
 const app = await client.createNewApp("My new App");
+
+console.log(`App created with ID: ${app.appId}`);
 ```
 
 You can pass the following options to `createNewApp`:
+
+{{< expandable-table >}}
 
 | Name | Description | 
 |--- | --- |
@@ -43,17 +49,17 @@ You can pass the following options to `createNewApp`:
 | `templateDownloadURL` | The URL of the download location of the app template package file (*.mpk*). If the template package is private, this URL must be authenticated with a signature. |
 | `templateId` | The UUID of the app template on which the app should be based. |
 
+{{< /expandable-table >}}
+
 If both `templateDownloadURL` and `templateId` are left blank, the app will be created using the standard blank app template in the latest Mendix version.
 
-Here is an example for creating a Mendix app based on the [Asset Manager App](https://marketplace.mendix.com/link/component/69674) template:
+Here is an example for creating a Mendix app based on version 2.1.0 of the [Blank GenAI App](https://marketplace.mendix.com/link/component/227934) template:
 
 ```ts
-const app = await client.createNewApp("My Asset Management", {
-    templateId: "6e66fe4d-6e96-4eb8-a2b6-a61dec37a799"
+const app = await client.createNewApp("My GenAI App", {
+    templateId: "ba6ca01b-e2a4-45fa-870d-9e28b6acb845"
 });
 ```
-
-{{% alert color="warning" %}}The [Asset Manager App](https://marketplace.mendix.com/link/component/69674) template is deprecated and was created using Studio Pro 8.14.0. You cannot open it directly in Studio Pro 10 versions. To be able to use it in Studio Pro 10, you need to first upgrade it to a Studio Pro 9 app and then upgrade it to a Studio Pro 10 app. For more instructions, see the [Prerequisites](/refguide/extending-your-application-with-custom-java/#prerequisites) section in *Extending Your Application with Custom Java*.{{% /alert %}}
 
 ## Opening an Existing App {#opening-existing-app}
 
@@ -64,7 +70,7 @@ const app = client.getApp("33118fbf-7053-482a-8aff-7bf1c626a6d9");
 ```
 
 {{% alert color="info" %}}
-You can get the **App ID** (represented as **Project ID**) in the app's [Settings](/developerportal/collaborate/general-settings/) page after opening your app in **Apps**.
+You can get the **App ID** (represented as **Project ID**) in the app's [Settings](/developerportal/general-settings/) page after opening your app in **Projects**.
 {{% /alert %}}
 
 ## Getting Information About the Repository of the App {#getting}
@@ -72,7 +78,13 @@ You can get the **App ID** (represented as **Project ID**) in the app's [Setting
 From the app object, you can get some information about its repository (such as the repository type, URL, and default branch name):
 
 ```ts
-const repositoryInfo = app.getRepositoryInfo();
+const repository = app.getRepository();
+    
+const repositoryInfo = await repository.getInfo();
+console.log("Repository Info: ", repositoryInfo);
+
+const commitMessages = (await repository.getBranchCommits("main")).items.map(commit => commit.message);
+console.log("Commit messages: ", commitMessages);
 ```
 
 ## Deleting an App {#deleting}
@@ -93,13 +105,23 @@ To change your app, you need to create a temporary working copy of a particular 
 
 ```ts
 const workingCopy = await app.createTemporaryWorkingCopy("main");
+
+console.log(`Working ID: ${workingCopy.workingCopyId}`);
 ```
 
+{{% alert color="warning" %}}
+Working copy creation a resource intensive process, consider reusing previously created ones by invoking `app.getOnlineWorkingCopy(workingCopyId)`. All working copies are automatically deleted after 24 hours.
+{{% /alert %}}
+
 You can pass the following options to `createTemporaryWorkingCopy`:
+
+{{< expandable-table >}}
 
 | Name | Description |
 |--- | --- |
 | `commitId` | The ID of the commit on which the working copy should be based. If not passed, the working copy is created from the last commit in the specified branch. |
+
+{{< /expandable-table >}}
 
 ## Opening the Working Copy Model {#opening-working-copy}
 
@@ -120,12 +142,16 @@ await workingCopy.commitToRepository();
 
 You can pass the following options to `commitToRepository`:
 
+{{< expandable-table >}}
+
 | Name | Description |
 |--- | --- |
 | `branchName` | You can specify a branch other than the working copy base branch. In that case, set `force` to `true`. |
 | `commitMessage` | Specify a custom commit message instead of the default message ("Imported model changes from online working copy"). |
 | `targetCommitId` | This commit ID will be set to the working copy base commit ID if not specified. |
 | `force` | Set to `true` to commit to a branch that is different from the working copy's base branch. |
+
+{{< /expandable-table >}}
 
 ## Changing the Platform SDK Configurations {#changing}
 

@@ -2,8 +2,10 @@
 title: "Indentation and Spacing Test"
 url: /developerportal/community-tools/indentation-spacing-test/
 draft: true
+banner: "Banner with a link to <a href=\"#spacing\">spacing</a>"
 description: "Various test cases for rendering of indents and spaces. Use this page to test how spacing and indents will render with various elements and shortcodes. Linting has been disabled for this file."
 ---
+
 <!-- markdownlint-disable-file -->
 ## Heading 2
 
@@ -212,9 +214,12 @@ Lists in alerts:
 
 ### TODOs and Comments
 
-Two ways to add comments:
+[//]: # "This is a comment which will not appear in the HTML page."
+<!-- This is a comment which will appear in the HTML page (as a comment) -->
 
-1. With empty Markdown relative link
+Three ways to add comments:
+
+1. With empty Markdown relative link - this will not appear anywhere on the published site
 
     ```text
     [//]: # "my comment here"
@@ -222,6 +227,12 @@ Two ways to add comments:
     OR
 
     [//]: # (my other comment here)
+    ```
+
+1. Using an HTML comment – this will also appear as a comment on the published site
+
+    ```html
+    <!-- my comment here -->
     ```
 
 1. Use todo shortcode, which will output the comment into the Travis log:
@@ -248,11 +259,11 @@ hidden stuff
 
 ### Footnotes
 
-If you need a footnote use `<sup>footnote_number</sup>` to mark the footnote and `<small><sup>footnote_number</sup>My footnote text</small>` around the actual text.
+If you need a footnote use Unicode superscript characters (¹²³etc.) to mark the footnote and `<small>…</small>` around the actual text.
 
-Example<sup>1</sup>
+Example¹
 
-<small><sup>1</sup>My footnote text</small>
+<small>¹My footnote text</small>
 
 ### Key Combination Styling
 
@@ -262,23 +273,36 @@ Key Combination
 ### Indent Tables
 
 1. some bullet point 
+
+    {{< expandable-table >}}
+
     | Element | Displays | 
     | --- | --- | 
     | Annotation | A comment explaining an aspect of the domain model | 
     | Entity Name | How the [entity](/refguide/entities/) will be referred to in the database | 
     | Event Handler (or Handlers) | An indication that one or more [event handlers](/refguide/event-handlers/) have been set up for this entity | 
 
+    {{< /expandable-table >}}
+
 A table with list items:
+
+{{< expandable-table >}}
 
 | Numbered list | Bullet point list |
 | --- | --- |
 | <ol><li>numbered item</li><li>numbered item</li><li>numbered item</li></ol> | <ul><li>bullet point</li><li>bullet point</li><li>bullet point</li></ul> |
 
+{{< /expandable-table >}}
+
 ### Anchors in Tables
+
+{{< expandable-table >}}
 
 | Table Heading 1 | Table Heading 2 <a id="myanchor" href="#myanchor">My anchor here!</a> |
 | --- | --- |
 | table cell 1 | table cell 2 <a id="myanchor2" href="#myanchor2">My anchor 2 here!</a>  |
+
+{{< /expandable-table >}}
 
 ## Section Spacing Tests<br />==================={#spacing}
 
@@ -386,9 +410,9 @@ A new list
 
 {{% button color="warning" href="https://getbootstrap.com/docs/4.6/components/buttons/" text="Warning" title="What do you think of this button?" %}}
 
-{{% button color="light" href="https://getbootstrap.com/docs/4.6/components/buttons/" text="Light" title="What do you think of this button?" %}}
+{{% button color="accent-light" href="https://getbootstrap.com/docs/4.6/components/buttons/" text="Light" title="What do you think of this button?" %}}
 
-{{% button color="dark" href="https://getbootstrap.com/docs/4.6/components/buttons/" text="Dark" title="What do you think of this button?" %}}
+{{% button color="accent-dark" href="https://getbootstrap.com/docs/4.6/components/buttons/" text="Dark" title="What do you think of this button?" %}}
 
 {{% button color="link" href="https://getbootstrap.com/docs/4.6/components/buttons/" text="Link" title="What do you think of this button?" %}}
 
@@ -400,7 +424,7 @@ A new list
 
 {{% button color="outline-warning" href="https://getbootstrap.com/docs/4.6/components/buttons/" text="Warning" title="What do you think of this button?" %}}
 
-{{% button color="outline-light" href="https://getbootstrap.com/docs/4.6/components/buttons/" text="Light" title="What do you think of this button?" %}}
+{{% button color="outline-accent" href="https://getbootstrap.com/docs/4.6/components/buttons/" text="Light" title="What do you think of this button?" %}}
 
 {{% button color="outline-dark" href="https://getbootstrap.com/docs/4.6/components/buttons/" text="Dark" title="What do you think of this button?" %}}
 

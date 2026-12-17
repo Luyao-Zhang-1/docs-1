@@ -16,7 +16,7 @@ This guide only applies to native mobile apps.
 Before starting this guide, make sure you have completed the following prerequisites:
 
 * Install Mendix Studio Pro [9.22.0](/releasenotes/studio-pro/9.22/) or above
-* Complete the [Prerequisites](/refguide9/mobile/distributing-mobile-apps/building-native-apps/deploying-native-app/#prerequisites) section of *Build a Mendix Native App in the Cloud*
+* Complete the [Prerequisites](/refguide/mobile/getting-started-with-mobile/prerequisites/) of your app per its type
 * Make sure you are using [Make It Native 9 app](/releasenotes/mobile/make-it-native-parent/)
 
 ## Setting up Accessibility for Mendix Native Widgets
@@ -75,6 +75,8 @@ React native documentation has a helpful [accessibility document](https://reactn
 
 Here are some selected properties which you might be particularly interested in:
 
+{{< expandable-table >}}
+
 | Property | Usage | Platform         |
 |----------|-----------|---------------|
 | accessible| When true, indicates that the view is an accessibility element. When a view is an accessibility element, it groups its children into a single selectable component.                | Android and iOS  |
@@ -83,6 +85,8 @@ Here are some selected properties which you might be particularly interested in:
 |accessibilityRole| Communicates the purpose of a component to the user of an assistive technology.                                                                                                    | Android and iOS  |
 |accessibilityState| Describes the current state of a component to the user of an assistive technology.                                                                                                 | Android and iOS  |
 |importantForAccessibility| Can be used to control components overlapping in Android and decide which component will fire accessibility events.                                                                 | Android|
+
+{{< /expandable-table >}}
 
 The widget's *XML* file can be updated to contain configurations similar to these:
 

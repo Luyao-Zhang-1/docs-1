@@ -7,9 +7,15 @@ weight: 60
 
 ## Introduction
 
-A **date picker** is used to display and, optionally, allow the end-user to edit the value of an attribute of [data type](/refguide/data-types/) *Date and Time*. It uses the values set in the **Languages** tab of **App Settings** to display a correctly localized value to the end-user, using the **Language** object associated with the end-user.
+A **date picker** is used to display and, optionally, allow the end-user to edit the value of an attribute or a variable of [data type](/refguide/data-types/) *Date and Time*. It uses the values set in the **Languages** tab of **App Settings** to display a correctly localized value to the end-user, using the **Language** object associated with the end-user.
 
-A date picker must be placed in a [data container](/refguide/data-widgets/) and displays an attribute of the object (or objects) retrieved by that container. The name of the attribute to be displayed is shown inside the date picker, between square brackets, and colored blue.
+A date picker must be placed within a data context to display or edit the intended value:
+
+* A [data container](/refguide/data-widgets/) widget containing an object
+* A snippet containing one or more [parameters](/refguide/page-properties/#parameters)
+* A page or a snippet containing one or more [variables](/refguide/page-properties/#variables)
+
+The name of the configured value is shown inside the date picker widget, between square brackets, and colored blue.
 
 For example, the following date picker allows the end-user to see, and set, the **LastContacted** date of a customer.
 
@@ -42,7 +48,7 @@ Styling:
 
 #### Date Format
 
-The date format determines whether the date picker displays the attribute values as a date, time, date and time, or in a custom format.
+The date format determines whether the date picker displays the values as a date, time, date and time, or in a custom format.
 
 The format chosen here does not affect how data is stored; in all cases both a date and a time will be recorded. It merely affects how the data is displayed. The date and/or time formats also depend on the localization (language) of the end-user viewing the data.
 
@@ -55,24 +61,25 @@ The possible values for date format are shown below:
 
 #### Custom Date Format
 
-If you choose **Custom** as the date format (see above), this property determines how the attribute value is formatted. The custom date format is a string that allows for any combination of symbols found in the table below. Any punctuation will be rendered literally.
+If you choose **Custom** as the date format (see above), this property determines how the value is formatted. The custom date format is a string that allows for any combination of symbols found in the table below. Any punctuation will be rendered literally.
 
-{{% alert color="info" %}}
-When using `yyyy` custom format and typing `yy` in the date picker widget, the century guessing by proximity follows the rule of **50/50**. Specifically, it adjusts dates to be within 50 years before and 50 years after the time the date format instance is created:
+Custom date formats, as well as date handling in general, are tricky technologies with real business ramifications. Be aware of the following behaviors when using this widget:
 
-* `24` {{< icon name="arrow-narrow-right" >}} `2024`
-* `75` {{< icon name="arrow-narrow-right" >}} `1975`
-{{% /alert %}}
+* When the custom date format uses `yyyy`, the date picker also accepts a two-digit year (`yy`).
+* The date picker uses a reference date for parsing partial date inputs (for example `mm/dd` or `yy/mm/dd`) into complete date inputs `yyyy/mm/dd`. The reference date is the date from the value already in the field. If the field is empty, the current date is the reference date.
+* For two-digit year input, the date picker chooses the century that places the entered year closest to the reference year. If two years are equally close, it chooses the earlier year.
+    * For example, with `2026` as the reference year (if the field previously contained a date in `1970`, entering `24` results in `1924`):
+        * `24` {{< icon name="arrow-narrow-right" >}} `2024`
+        * `75` {{< icon name="arrow-narrow-right" >}} `2075`
+        * `76` {{< icon name="arrow-narrow-right" >}} `1976`
+        * `97` {{< icon name="arrow-narrow-right" >}} `1997`
+* Even though a date picker with a custom date format is editable, the calendar drop-down button will only be shown if the custom format represents a full date (that is, the year [`y`–`yyyy`], month [`M`–`MMMM`], and day of month [`d`–`dd`] tokens are all present in the custom format).
 
 {{% snippet file="/static/_includes/refguide/custom-date-format-tokens.md" %}}
 
-{{% alert color="info" %}}
-Even though a date picker with a custom date format is editable, the calendar drop-down button will only be shown if the custom format represents a full date (that is, the year [`y`-`yyyy`], month [`M`-`MMMM`], and day of month [`d`-`dd`] tokens are all present in the custom format).
-{{% /alert %}}
-
 #### Placeholder Text
 
-The placeholder text is shown if the date attribute is empty. It can be used to give the end-user a hint as to the expected format.
+The placeholder text is shown if the date value is empty. It can be used to give the end-user a hint as to the expected format.
 
 {{% alert color="warning" %}}
 Placeholder text will not be displayed if a native date picker is available (that is, for iOS and Android versions 4.0 and above).
@@ -144,3 +151,4 @@ This differs from the [On change](#on-change) property in that the event will al
 
 * [Data View](/refguide/data-view/)
 * [Attributes](/refguide/attributes/)
+* [Variables](/refguide/page-properties/#variables)
